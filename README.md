@@ -1,55 +1,36 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/telemetry-dark.svg">
-  <img src="./assets/telemetry-light.svg" width="100%" alt="Charles Quan Tran, AI engineer. Chart of measured throughput on one H100: Qwen3-8B reaches 16,432 output tokens per second with FP8 and 12,398 with BF16 at 256 concurrent requests.">
-</picture>
+## Charles (Quan) Tran
 
-I'm **Charles Quan Tran**, an AI engineer in Brisbane, Australia. I work on robots that understand 3D space, and on getting more out of every GPU that runs the models.
+AI Engineer in Brisbane. I build LLM systems (RAG, agents, document AI) and measure them on held-out data before they ship.
 
-**I'm looking for a Research Assistant role in 3D perception or HPC for AI.** The best way to reach me is [LinkedIn](https://www.linkedin.com/in/charlestrann).
+**Open to full-time AI Engineer roles across Australia**, on-site, hybrid or remote, with full working rights.
+[LinkedIn](https://www.linkedin.com/in/charlestrann) · charlesquantran@gmail.com
 
-<details>
-<summary>The measurements behind the chart</summary>
-<br>
+### Selected work
 
-Qwen3-8B served with vLLM 0.33.0 on one NVIDIA H100 80GB. Each value is the mean of three runs.
+| Project | What it does | Measured result |
+|---|---|---|
+| [finrag](https://github.com/Yv4cs/Financial-RAG) | Answers questions over 10-K and 10-Q reports, citing the page | 74% correct on 100 held-out FinanceBench questions · 33/33 prompt-injection attacks resisted · $0.0013 per question |
+| [DocExtraction](https://github.com/Yv4cs/DocExtraction) | Invoices, insurance estimates and purchase orders to validated data ([live demo](https://docextract-demo.onrender.com)) | 95.2% of 63 held-out documents fully correct · $0.04 and 7.5 s per document |
+| [scamcheck](https://github.com/Yv4cs/Security-scam-check-agent) | Scam check for SMS and email, in English and Vietnamese ([demo](https://scam-check-gwff.onrender.com)) | Distilled XLM-RoBERTa classifier, ONNX int8, about 17 ms on CPU; a local LLM reads only what the checks can't clear |
+| [LLM inference lab](https://github.com/Yv4cs/optimisation_labs) | Serving benchmarks on H100 and T4 with vLLM, SGLang and TensorRT-LLM | Batching and FP8 cut cost per output token 113× for Qwen3-8B |
+| [context-checkpoint](https://github.com/Yv4cs/context-checkpoint) | Claude Code plugin for long sessions | Checkpoints work at a safe point and audits unused skills and MCP servers |
 
-| Concurrent requests | BF16 tokens/s | FP8 tokens/s | BF16 J/token | FP8 J/token |
-|---:|---:|---:|---:|---:|
-| 1 | 146 | 223 | 3.117 | 1.866 |
-| 16 | 2,034 | 3,044 | 0.248 | 0.150 |
-| 64 | 6,483 | 9,146 | 0.099 | 0.059 |
-| 256 | 12,398 | 16,432 | 0.054 | 0.039 |
+<sub>The demos run on free hosting, so the first visit after a quiet spell takes about a minute to wake up.</sub>
 
-Every run is in [`h100-qwen3-8b.csv`](./assets/h100-qwen3-8b.csv), and [`build_assets.py`](./scripts/build_assets.py) draws the chart from it.
+### How I work
 
-</details>
+- Design choices are made on a dev set; the held-out test set runs once, at the end.
+- Cost and latency per request are reported next to accuracy.
+- Prompt injection and data leaks are tested with planted cases, not assumed away.
+- Anything the model is unsure about goes to a person.
 
-## Research interests
+### Experience
 
-**3D perception.** Building maps from LiDAR, locating a robot inside them, and navigating on what it sees.
+- **Renaissance Labs**, Junior AI Engineer, Jan – Jun 2026. Principal developer of Havest.ai, an LLM-assisted SMS ordering platform used by a Brisbane Markets produce supplier and the restaurants it serves (Cloudflare Workers, Gemini, Twilio). Also built an offline LLM system (Ollama, FastAPI, Qdrant) and researched a ROS 2 autonomy stack for NVIDIA Jetson.
+- **Prometheus Digitals**, sole trader, Jul 2026 – present. Websites for local businesses.
+- **Sprint**, Software Engineer Intern, Sep – Nov 2025. End-to-end Playwright tests for a production commerce platform.
+- **Torrens University Australia**, Bachelor of Information Technology, 2023 – 2025.
 
-**HPC for AI.** Throughput, latency and energy per token: what limits a GPU under real load, and which change removes the limit.
+### Stack
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/lidar-dark.svg">
-  <img src="./assets/lidar-light.svg" width="100%" alt="Point cloud from a simulated 26-ring LiDAR scanning a walled scene with box obstacles, shaded by height.">
-</picture>
-
-<sub>Simulated 26-ring LiDAR scan, shaded by height, with the sensor in orange. Ray-cast by the script in this repository.</sub>
-
-## Tools
-
-| Area | Tools |
-|---|---|
-| **Robotics** | ROS 2, Nav2, SLAM, Gazebo, LiDAR, OpenCV |
-| **Hardware** | Jetson Nano, Raspberry Pi, STM32, Arduino, ESP32 |
-| **Inference and GPU** | CUDA, vLLM, SGLang, TensorRT-LLM, NVML, FP8 and AWQ quantization |
-| **AI engineering** | Python, PyTorch, TensorFlow, LangChain, RAG, Claude Code |
-| **Systems** | Linux, Docker, Kubernetes, AWS, PostgreSQL |
-
-## Background
-
-- **Now:** freelance web apps, and game development for Steam
-- **Before:** AI engineer in underwater robotics, and software engineer
-- **Education:** Bachelor of Information Technology, Torrens University Australia, 2023–2025
-- **Next:** planning a Master of Advanced Engineering at Monash University, Melbourne
+Python · TypeScript · Claude and Gemini APIs · RAG (BM25 and embeddings) · FastAPI · Pydantic · PostgreSQL · Qdrant · PyTorch · Transformers · ONNX · vLLM · Docker · GitHub Actions · Cloudflare Workers · AWS
